@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Sora', sans-serif;
+  }
+  
+  body {
+    @apply bg-bgLight text-darkText overflow-x-hidden;
+  }
+}
+
+/* Noise overlay for cinematic feeling */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism effects */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-effect-dark {
+  background: rgba(11, 37, 69, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Magnetic buttons and items */
+.magnetic-btn {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease;
+}
+
+.magnetic-btn:hover {
+  transform: scale(1.03);
+}
+
+.lift-hover {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+
+.lift-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Keyframes for SVG Animations */
+@keyframes scan {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(192px); }
+}
+
+@keyframes wave {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes draw-cursor {
+  0% { transform: translate(10px, 10px); }
+  30% { transform: translate(60px, 45px); }
+  45% { transform: translate(60px, 45px) scale(0.9); }
+  55% { transform: translate(60px, 45px) scale(1); }
+  80% { transform: translate(150px, 120px); }
+  100% { transform: translate(10px, 10px); }
+}
+
+/* Helper animation classes */
+.animate-scan {
+  animation: scan 3s ease-in-out infinite;
+}
+
+.animate-wave {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: wave 8s linear infinite;
+}
+
+.animate-cursor-move {
+  animation: draw-cursor 6s infinite ease-in-out;
+}
